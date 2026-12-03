@@ -86,7 +86,9 @@ def _stale_entry_time() -> float:
     when the verifier runs. ``perf_counter() - 100.0`` would then be negative, and
     the reference implementation skips requests whose entry time is not positive.
     Subtracting the smaller of 100 s and half the current reading keeps the result
-    positive and past the deadline whenever the clock reads more than 0.1 s.
+    positive and past the deadline whenever the clock reads more than 0.1 s. The
+    clock always reads more than that when these tests run, because this module
+    first imports the scheduler and its dependencies, which takes longer than 0.1 s.
     """
     now = time.perf_counter()
     return now - min(100.0, now / 2)
