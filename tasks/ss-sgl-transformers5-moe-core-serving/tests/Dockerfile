@@ -5,7 +5,9 @@
 FROM lmsysorg/sglang:v0.5.9-cu130@sha256:b2947675b7736f6e51b18d0f1ef248fba904058b3c5340b2cf69db8b60f5a346
 RUN rm -rf /sgl-workspace/sglang
 
-COPY --from=ghcr.io/astral-sh/uv:0.8.13@sha256:1a9068aac76153c05c08d0d62c333145dae11384c548c2e292c28362d6731f35 /uv /uvx /bin/
+# uv 0.8.13 for linux/amd64, pinned by digest alone. Modal's image builder
+# refuses a COPY --from reference that has both a tag and a digest (#7).
+COPY --from=ghcr.io/astral-sh/uv@sha256:1a9068aac76153c05c08d0d62c333145dae11384c548c2e292c28362d6731f35 /uv /uvx /bin/
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 RUN uv pip \
     install --no-deps --target /opt/transformers53 \
