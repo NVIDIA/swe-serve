@@ -44,3 +44,4 @@ test/registered/unit/models/test_deepseek_v2_defer_shared.py::TestMoEGateForward
 test/registered/unit/models/test_deepseek_v2_defer_shared.py::TestMoEGateForwardUnchanged::test_forward_matches_plain_linear
 test/registered/unit/models/test_deepseek_v2_defer_shared.py::TestExistingMLAArchShapeDerivation::test_deepseekv2_derives_mla_attention_arch
 test/registered/unit/models/test_deepseek_v2_defer_shared.py::TestExistingMLAArchShapeDerivation::test_deepseekv2_mla_scaling_default
+test/srt/quant/test_modelopt_nvfp4_block_scales.py::test_linear_block_scale_reload[padded]

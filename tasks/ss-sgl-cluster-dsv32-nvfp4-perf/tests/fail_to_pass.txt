@@ -9,3 +9,6 @@ test/registered/unit/layers/utils/test_nvfp4_hot_reload.py::test_binder_shares_s
 test/registered/unit/managers/test_copy_to_cpu_hidden_states.py::TestCopyToCpuHiddenStates::test_skips_hidden_states_d2h_when_not_requested
 test/registered/unit/managers/test_copy_to_cpu_hidden_states.py::TestCopyToCpuHiddenStates::test_copies_hidden_states_d2h_when_requested
 test/registered/unit/models/test_deepseek_v2_defer_shared.py::TestDeepseekV2DeferSharedExperts::test_defers_shared_after_routed_when_kernel_non_mutating
+test/srt/quant/test_modelopt_nvfp4_block_scales.py::test_linear_block_scale_reload[cutlass]
+test/srt/quant/test_modelopt_nvfp4_block_scales.py::test_linear_block_scale_reload[trtllm]
+test/srt/quant/test_modelopt_nvfp4_block_scales.py::test_fused_moe_block_scale_reload
